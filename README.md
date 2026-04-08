@@ -1,141 +1,39 @@
-# Lorenz Attractor Simulation and Visualization
-This project simulates the **Lorenz system**, a set of three nonlinear differential equations that model chaotic behavior in dynamical systems such as atmospheric convection. The script numerically integrates the Lorenz equations and generates both 3D attractor plots and time-series graphs for different values of the parameter **r**.
+9. README: Installation and Execution Guide
+Prerequisites
+•	Python 3.6 or higher
+•	pip package manager
+•	Git (optional, for cloning from GitHub)
 
----
-## Overview
+Installation
+Step 1: Clone the Repository
+git clone https://github.com/[your-repo]/cst305-project6.git
+cd cst305-project6
 
-The Lorenz system is defined by the following equations:
+Step 2: Install Dependencies
+pip install numpy scipy sympy matplotlib
 
-```
-dx/dt = s(y − x)
-dy/dt = rx − y − xz
-dz/dt = xy − bz
-```
-This program:
+Running the Program
+Run All Parts
+python cst305_project6.py
 
-* Simulates the Lorenz system using **Euler's method**
-* Runs the simulation for multiple values of **r**
-* Produces:
+The program will:
+1.	Print all Taylor coefficients, recurrence formulas, and numeric results to the console
+2.	Generate four plot files in the working directory:
 
-  * A 3D trajectory plot of the attractor
-  * Separate time-series plots for x, y, and z
+Output File	Contents
+part1a_taylor.png	Taylor approximations T_1 through T_4 vs numerical solution + convergence error plot
+part1b_taylor.png	T_2 polynomial vs numerical solution + error analysis
+part2_power_series.png	5-term power series vs numerical ODE + convergence error
+part3_performance.png	4-panel: performance trajectory, scenario analysis, phase portrait, Taylor error
 
----
+Expected Output
+CST-305 Project 6: Taylor Series & Numeric Computation
+PART 1(a): y'' - 2x*y' + x^2*y = 0
+  c_0 = 1.0, c_1 = -1.0, c_2 = 0.0, c_3 = -0.3333, c_4 = -0.0833
+  T_4(3.5) = -29.2969
+PART 1(b): T_2(x) = 6 + (x-3) - 5.5*(x-3)^2
+PART 2: x=0 is ORDINARY. R = 2. Recurrence computed to n=5.
+PART 3: P* = 81.25%. P(5) ~ 50.93%. Plots saved.
 
-## Features
-
-* Numerical integration of the Lorenz differential equations
-* Visualization of chaotic attractor behavior
-* Parameter comparison across multiple **r values**
-* Generates multiple matplotlib windows showing:
-
-  * 3D attractor shape
-  * x(t), y(t), and z(t) graphs
-
----
-
-## Requirements
-
-Install the required Python libraries before running:
-
-```bash
-pip install numpy matplotlib
-```
-
----
-
-## How to Run
-
-1. Save the script as:
-
-```
-lorenz_simulation.py
-```
-
-2. Run the program:
-
-```bash
-python lorenz_simulation.py
-```
-
-3. The program will open multiple windows displaying:
-
-   * A 3D Lorenz attractor for each r value
-   * Three separate time-series plots (x, y, z) for each simulation
-
----
-
-## Simulation Parameters
-
-These values can be modified in the script:
-
-```python
-dt = 0.01          # Time step
-num_steps = 10000 # Simulation length
-r_values = [10, 15, 22, 28]
-```
-
-Default Lorenz constants:
-
-```python
-s = 10
-b = 2.667
-```
-
----
-
-## Output
-
-For each value of **r**, the program generates:
-
-* **3D Plot**
-
-  * Displays the trajectory of the Lorenz attractor in phase space
-
-* **X vs Time Plot**
-
-  * Shows how the x-coordinate evolves
-
-* **Y vs Time Plot**
-
-  * Shows how the y-coordinate evolves
-
-* **Z vs Time Plot**
-
-  * Shows how the z-coordinate evolves
-
-All plots are displayed simultaneously when execution finishes.
-
----
-
-## Example Behavior
-
-Different values of **r** produce different system dynamics:
-
-| r value | Behavior                |
-| ------- | ----------------------- |
-| 10      | Stable fixed point      |
-| 15      | Transition behavior     |
-| 22      | Oscillatory regime      |
-| 28      | Fully chaotic attractor |
-
-## File Structure
-project-folder/
-│
-├── lorenz_simulation.py
-└── README.md
-```
-## Educational Purpose
-
-This project is useful for:
-
-* Studying chaos theory
-* Understanding sensitivity to initial conditions
-* Visualizing nonlinear dynamical systems
-* Physics, mathematics, and engineering coursework
----
-## License
-
-This project is open-source and free to use for educational and research purposes.
 
 
